@@ -27,13 +27,24 @@ export default function Hero() {
     const onSubmit = async (data: FormData) => {
         setIsSubmitting(true);
         try {
-            console.log(data);
-            await new Promise((resolve) => setTimeout(resolve, 1000));
+            const response = await fetch("/api/send", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify(data),
+            });
+
+            if (!response.ok) {
+                throw new Error("Failed to send message");
+            }
+
             setSuccess(true);
             reset();
             setTimeout(() => setSuccess(false), 3000);
         } catch (error) {
             console.error(error);
+            alert("Something went wrong. Please try again.");
         } finally {
             setIsSubmitting(false);
         }

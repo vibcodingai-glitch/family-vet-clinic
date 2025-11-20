@@ -15,8 +15,8 @@ export async function POST(request: Request) {
         }
 
         const data = await resend.emails.send({
-            from: "Family Vet Clinic <onboarding@resend.dev>",
-            to: ["delivered@resend.dev"], // Replace with actual recipient
+            from: process.env.RESEND_FROM_EMAIL || "onboarding@resend.dev",
+            to: [process.env.RESEND_TO_EMAIL || "delivered@resend.dev"],
             subject: `New Appointment Request from ${name}`,
             html: `
         <h1>New Appointment Request</h1>
